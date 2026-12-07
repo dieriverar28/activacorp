@@ -11,8 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 /**
- * ESQUEMA DE COLORES: Modo Oscuro (DarkColorScheme)
- * Paleta Verde Menta + Naranja Coral para modo oscuro.
+ * ESQUEMA DE COLORES: Modo Oscuro (DarkColorScheme) - ActivaCorp UI/UX
+ * Paleta refinada Esmeralda + Coral + Violeta con contenedores avanzados M3.
  */
 private val DarkColorScheme = darkColorScheme(
     primary = PrimaryEmeraldDark,
@@ -36,12 +36,23 @@ private val DarkColorScheme = darkColorScheme(
     onSurface = OnSurfaceDark,
     surfaceVariant = SurfaceVariantDark,
     onSurfaceVariant = OnSurfaceVariantDark,
-    error = StateError
+
+    surfaceContainerLowest = SurfaceContainerLowestDark,
+    surfaceContainerLow = SurfaceContainerLowDark,
+    surfaceContainer = SurfaceContainerDark,
+    surfaceContainerHigh = SurfaceContainerHighDark,
+    surfaceContainerHighest = SurfaceContainerHighestDark,
+
+    outline = OutlineDark,
+    outlineVariant = OutlineVariantDark,
+
+    error = StateError,
+    onError = OnPrimaryEmeraldDark
 )
 
 /**
- * ESQUEMA DE COLORES: Modo Claro (LightColorScheme)
- * Paleta corporativa ActivaCorp (Verde Esmeralda + Naranja Coral + Violeta).
+ * ESQUEMA DE COLORES: Modo Claro (LightColorScheme) - ActivaCorp UI/UX
+ * Paleta corporativa esmeralda vibrante con slates limpios y contenedores de alta definición.
  */
 private val LightColorScheme = lightColorScheme(
     primary = PrimaryEmerald,
@@ -65,17 +76,29 @@ private val LightColorScheme = lightColorScheme(
     onSurface = OnSurfaceLight,
     surfaceVariant = SurfaceVariantLight,
     onSurfaceVariant = OnSurfaceVariantLight,
-    error = StateError
+
+    surfaceContainerLowest = SurfaceContainerLowestLight,
+    surfaceContainerLow = SurfaceContainerLowLight,
+    surfaceContainer = SurfaceContainerLight,
+    surfaceContainerHigh = SurfaceContainerHighLight,
+    surfaceContainerHighest = SurfaceContainerHighestLight,
+
+    outline = OutlineLight,
+    outlineVariant = OutlineVariantLight,
+
+    error = StateError,
+    onError = OnPrimaryEmerald
 )
 
 /**
- * TEMA DE LA APLICACIÓN: ActivacorpTheme (Material Design 3)
- * Aplica la identidad de marca personalizada de ActivaCorp (o colores dinámicos si se especifica).
+ * TEMA DE LA APLICACIÓN: ActivacorpTheme (Material Design 3 Avanzado)
+ * Proporciona una identidad visual personalizada, profesional e inmersiva
+ * con diseño de vanguardia (Esmeralda, Coral y Violeta) adaptado para evaluación académica y profesional.
  */
 @Composable
 fun ActivacorpTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(), // Detecta el modo oscuro del sistema
-    dynamicColor: Boolean = false,             // Deshabilitado para forzar el tema verde esmeralda + coral de la marca
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    dynamicColor: Boolean = false, // Desactivado por defecto para garantizar consistencia de marca corporativa
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -83,7 +106,6 @@ fun ActivacorpTheme(
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
-
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
     }
